@@ -42,12 +42,14 @@ const create = async (req, res) => {
 exports.create = create;
 
 const index = async (req, res) => {
+  const userId = req.user.id;
+
   try {
     const page = Math.max(1, parseInt(req.query.page) || 1);
     const limit = Math.min(100, Math.max(1, parseInt(req.query.limit) || 10));
     const skip = (page - 1) * limit;
 
-    const whereClause = { userId: req.user.id };
+    const whereClause = { userId };
 
     if(req.query.find){
       whereClause.title = {
@@ -77,6 +79,12 @@ const index = async (req, res) => {
         createdAt: "desc",
       },
     });
+
+    if (tasks.length === 0) {
+      return res.status(404).json({
+      message: "No tasks found.",
+      });
+    }
 
     // Get total count for pagination metadata
     const totalTasks= await prisma.task.count({
