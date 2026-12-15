@@ -232,6 +232,39 @@ describe("test creating tasks", () => {
         expect(saveRes.statusCode).toBe(200);
       });
 
+      it("28b. user1 can uncheck a completed task", async () => {
+        const req = httpMocks.createRequest({
+          method: "PATCH",
+          body: { isCompleted: false },
+        });
+
+        req.params = { id: saveTaskId.toString() };
+        req.user = { id: user1.id };
+
+        saveRes = httpMocks.createResponse({
+          eventEmitter: EventEmitter,
+        });
+
+        await waitForRouteHandlerCompletion(update, req, saveRes);
+
+        expect(saveRes.statusCode).toBe(200);
+
+        const responseData = saveRes._getJSONData();
+        expect(responseData.isCompleted).toBe(false);
+
+        // Verify the database saved the change
+        const updatedTask = await prisma.task.findUnique({
+          where: {
+            id_userId: {
+              id: saveTaskId,
+              userId: user1.id,
+            },
+          },
+        });
+
+        expect(updatedTask.isCompleted).toBe(false);
+      });
+
       it("29. user2 cannot update user1's task", async () => {
         const req = httpMocks.createRequest({
           method: "PATCH",
