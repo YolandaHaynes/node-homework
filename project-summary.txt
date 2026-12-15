@@ -1,1 +1,42 @@
+# Final Project Summary
+
+## Application
+Node/Express Tasklist Application
+
+## Deployed Application
 https://node-homework-26.onrender.com
+
+## Technologies
+- Node.js
+- Express
+- PostgreSQL (Neon)
+- Prisma ORM
+- Jest and Supertest
+- JWT authentication
+- Joi validation
+
+## Application Features
+- User registration, login, and logoff.
+- Secure password hashing.
+- JWT authentication using HTTP-only cookies.
+- CSRF protection.
+- Protected task routes.
+- Create, retrieve, update, and delete tasks.
+- Input validation and error handling.
+- Pagination and task title search.
+- Task analytics.
+
+## Additional Functionality
+- **Assignment 4B:** Implemented optional features for PATCH update handling, Joi validation, and password hashing and verification.
+- **Assignment 7:** Implemented pagination, task title search, and analytics to help users navigate and understand their task records.
+
+## Security
+The application uses password hashing, JWT authentication, HTTP-only cookies, CSRF protection, input validation, Helmet security headers, rate limiting, and XSS protection.
+
+## Deployment
+The Express backend is deployed on Render and uses a Neon PostgreSQL database. Database migrations are applied during deployment.
+
+## Testing
+The application was tested using Jest and Supertest. Tests cover user registration, authentication, task CRUD operations, and input validation.
+
+The deployed backend was also tested using the provided React frontend. Registration, login, logoff, and task CRUD operations were successfully verified against the Render deployment.
