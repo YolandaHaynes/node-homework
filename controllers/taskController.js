@@ -48,6 +48,12 @@ const index = async (req, res) => {
     const page = Math.max(1, parseInt(req.query.page) || 1);
     const limit = Math.min(100, Math.max(1, parseInt(req.query.limit) || 10));
     const skip = (page - 1) * limit;
+    const allowedSortFields = ["title", "createdAt", "isCompleted"];
+    const sortBy = allowedSortFields.includes(req.query.sortBy)
+      ? req.query.sortBy
+      : "createdAt";
+
+    const sortDirection = req.query.sortDirection === "asc" ? "asc" : "desc";
 
     const whereClause = { userId };
 
@@ -76,7 +82,7 @@ const index = async (req, res) => {
       skip: skip,
       take: limit,
       orderBy: {
-        createdAt: "desc",
+        [sortBy]: sortDirection,
       },
     });
 
